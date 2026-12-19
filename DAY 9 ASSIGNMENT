@@ -1,0 +1,288 @@
+DAY 9 ASSIGNMENT
+
+Topic: How a Web App Works — The Stack Explained
+
+Project Name: Senify Salon — Website, Booking and Management System
+
+Student: Elijah Opoku-Ware
+
+Project Stage: Planning and Interactive Prototyping
+
+
+
+PART 1: MY WEB APPLICATION TECHNOLOGY STACK
+
+Senify Salon is a beauty salon website and proposed booking management system. The platform will allow customers to explore beauty services, view the salon gallery, request appointments and contact the salon through WhatsApp.
+
+The proposed management system will also help salon staff manage bookings, customers, services and stylist schedules.
+
+The following technologies have been selected for the project.
+
+1. Frontend: HTML, CSS and JavaScript
+
+The frontend is the part of the website customers interact with. HTML provides the structure, CSS controls the appearance, and JavaScript handles interactions such as opening booking forms and selecting services.
+
+2. Backend: Node.js and Express.js
+
+The backend will process booking requests, check appointment availability, manage booking statuses and communicate with the database.
+
+3. API: REST API using Express.js
+
+The API will allow the frontend to communicate with the backend. For example, when a customer submits an appointment request, the frontend will send the information to the backend through an API.
+
+4. Database: PostgreSQL
+
+PostgreSQL will store structured information such as customer details, bookings, salon services and stylist records.
+
+5. Authentication and Authorization
+
+Authentication will verify the identity of staff members when they log in.
+
+Authorization will determine what each user can access based on their role.
+
+6. File Storage: Supabase Storage
+
+Supabase Storage will be used to store salon photographs and gallery images.
+
+7. Hosting: Render
+
+Render is the proposed hosting platform for the completed web application. The existing static website is currently hosted on GitHub Pages.
+
+8. Version Control: Git and GitHub
+
+GitHub is used to store the project's source code, track changes and submit assignments.
+
+HOW SENIFY SALON WILL WORK
+
+1. A customer visits the Senify Salon website.
+2. The customer selects a beauty service.
+3. The customer opens the booking form.
+4. The customer enters their details and preferred appointment date.
+5. The frontend sends the request through an API.
+6. The backend checks appointment availability.
+7. The booking information is saved in the database.
+8. The booking is marked as Pending.
+9. Salon staff review the request through the administrative dashboard.
+10. Staff confirm, decline or reschedule the appointment.
+
+These backend features are planned for development. The current Figma prototype demonstrates the booking process using sample information.
+
+
+
+PART 2: DESIGN TWO DATABASE TABLES
+
+For Senify Salon, I selected two important database tables: Customers and Bookings.
+
+TABLE 1: CUSTOMERS
+
+Purpose: To store customer information.
+
+Columns:
+
+1. customer_id — INTEGER, PRIMARY KEY — Unique identifier for each customer.
+2. full_name — VARCHAR(100) — Customer's full name.
+3. phone_number — VARCHAR(20) — Customer's contact number.
+4. email — VARCHAR(150) — Customer's email address.
+5. created_at — TIMESTAMP — Date the customer record was created.
+
+Example Customer Record:
+
+customer_id: 1
+
+full_name: Ada Okafor
+
+phone_number: 08000000000
+
+email: ada@example.com
+
+The customer_id serves as the primary key because it uniquely identifies each customer.
+
+TABLE 2: BOOKINGS
+
+Purpose: To store appointment requests and booking information.
+
+Columns:
+
+1. booking_id — INTEGER, PRIMARY KEY — Unique booking identifier.
+2. customer_id — INTEGER, FOREIGN KEY — Links the booking to a customer.
+3. service_id — INTEGER — Identifies the selected salon service.
+4. stylist_id — INTEGER — Identifies the assigned stylist.
+5. appointment_date — DATE — Requested appointment date.
+6. appointment_time — TIME — Requested appointment time.
+7. booking_status — VARCHAR(30) — Pending, Confirmed, Declined or Cancelled.
+8. booking_source — VARCHAR(20) — Website or WhatsApp.
+9. created_at — TIMESTAMP — Date the booking was created.
+
+Example Booking Record:
+
+booking_id: 101
+
+customer_id: 1
+
+service_id: 3
+
+stylist_id: 2
+
+appointment_date: 2026-12-22
+
+appointment_time: 10:00
+
+booking_status: Pending
+
+booking_source: Website
+
+RELATIONSHIP BETWEEN THE TABLES
+
+The customer_id in the Bookings table connects to the customer_id in the Customers table.
+
+This relationship allows one customer to have multiple bookings without repeating all their personal information in every booking record.
+
+For example, Ada Okafor can book a hair treatment today and a makeup session next week. Both bookings will be connected to her customer record.
+
+Additional tables for Services and Stylists will be introduced when developing the complete database.
+
+
+
+PART 3: USER ROLES AND PERMISSIONS
+
+Senify Salon will have three main user roles.
+
+ROLE 1: CUSTOMER
+
+Allowed Actions:
+
+1. View salon services and gallery.
+2. Submit appointment requests.
+3. Provide contact information.
+4. View booking confirmation information.
+5. Contact the salon through WhatsApp.
+
+Not Allowed:
+
+1. Access the administrative dashboard.
+2. View other customers' personal information.
+3. Approve or cancel other customers' appointments.
+4. Change staff schedules or system settings.
+
+ROLE 2: SALON STAFF
+
+Allowed Actions:
+
+1. Log in to the staff dashboard.
+2. View assigned appointments.
+3. Check personal work schedules.
+4. Update permitted appointment information.
+5. View customer information needed to provide services.
+
+Not Allowed:
+
+1. Manage administrator accounts.
+2. Change system security settings.
+3. Access records outside their assigned permissions.
+
+ROLE 3: SALON ADMINISTRATOR
+
+Allowed Actions:
+
+1. Access the administrative dashboard.
+2. View and manage appointment requests.
+3. Confirm, decline and reschedule bookings.
+4. Manage salon services.
+5. Manage stylist schedules.
+6. View customer booking records.
+7. Record appointments received through WhatsApp.
+8. Manage staff accounts and permissions.
+
+Not Allowed:
+
+1. View user passwords in plain text.
+2. Bypass authentication or security restrictions.
+
+DIFFERENCE BETWEEN AUTHENTICATION AND AUTHORIZATION
+
+Authentication means checking who a user is.
+
+For example, when a stylist logs in using valid credentials, the system verifies their identity.
+
+Authorization means determining what the user is allowed to do.
+
+For example, a stylist may view assigned bookings, but only an administrator can manage all staff accounts.
+
+
+
+PART 4: DEVLADDER STUDY
+
+Learning Platform:
+https://devladder-flame.vercel.app/#learn
+
+The four assigned lessons are:
+
+1. What a Website Is Made Of
+2. Introduction to the Backend
+3. What an API Is
+4. SQL and NoSQL Databases
+
+Progress:
+
+I have successfully completed the six introductory lessons in the Start Here section of DevLadder.
+
+I will continue studying the four assigned lessons to improve my understanding of frontend development, backend operations, APIs and databases.
+
+The assigned lessons are not yet fully completed.
+
+
+
+PART 5: SUPABASE ACCOUNT CREATION
+
+Website: https://supabase.com
+
+I successfully created my Supabase account using my existing GitHub account.
+
+I authorized Supabase through GitHub and gained access to the Supabase dashboard.
+
+The dashboard displayed the option to create a new organization, confirming that my account was successfully created.
+
+Supabase provides services such as:
+
+1. PostgreSQL databases.
+2. User authentication.
+3. File storage.
+4. Automatically generated APIs.
+
+For Senify Salon, I plan to use Supabase Storage to manage salon photographs and gallery images.
+
+I will explore Supabase further during the next practical class.
+
+Account Creation Status: Completed.
+
+Authentication Method: GitHub.
+
+
+
+CONCLUSION
+
+The GETEAM Day 9 lesson introduced the main components that make a web application work.
+
+Through the Senify Salon project, I identified the frontend, backend, API, database, authentication, authorization, file storage and hosting requirements.
+
+I also designed two database tables and defined the responsibilities and restrictions of customers, salon staff and administrators.
+
+I successfully created my Supabase account in preparation for the next practical session.
+
+My next steps are to complete the assigned DevLadder lessons and begin connecting the existing Senify Salon prototype to a working backend and database.
+
+
+
+PROJECT LINKS
+
+GitHub Repository:
+https://github.com/Nanvang/senify-salon
+
+Existing Website:
+https://nanvang.github.io/senify-salon/
+
+DevLadder:
+https://devladder-flame.vercel.app/#learn
+
+Supabase:
+https://supabase.com
